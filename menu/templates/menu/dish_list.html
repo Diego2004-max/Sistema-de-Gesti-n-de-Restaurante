@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Platos{% endblock %}
+{% block content %}
+<a class="btn btn-primary btn-sm mb-2" href="{% url 'menu:dish_create' %}">Nuevo</a>
+<table class="table table-hover"><thead><tr><th>Nombre</th><th>Precio</th><th>Activo</th><th></th></tr></thead>
+<tbody>
+{% for o in objects %}
+<tr>
+  <td>{{ o.name }}</td><td>{{ o.price }}</td><td>{{ o.is_active }}</td>
+  <td>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'menu:dish_update' o.pk %}">Editar</a>
+    <a class="btn btn-sm btn-outline-danger" href="{% url 'menu:dish_delete' o.pk %}">Borrar</a>
+  </td>
+</tr>
+{% empty %}<tr><td colspan="4">Sin datos</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

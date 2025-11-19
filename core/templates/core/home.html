@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5 text-center">
+  <h2>🍽️ Bienvenido {{ user.username }}</h2>
+  <p>Gracias por visitar nuestro restaurante.</p>
+
+  <div class="mt-4">
+    <a href="{% url 'menu:list' %}" class="btn btn-primary">Ver Menú</a>
+    <a href="{% url 'orders:cart' %}" class="btn btn-warning">Ver Carrito</a>
+    <a href="{% url 'reservations:home' %}" class="btn btn-success">Reservar Mesa</a>
+    <a href="{% url 'orders:home' %}" class="btn btn-info">Mis Pedidos</a>
+  </div>
+</div>
+{% endblock %}

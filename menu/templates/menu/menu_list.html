@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h2>🍴 Menú del Restaurante</h2>
+  <div class="row mt-4">
+    {% for dish in dishes %}
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <h5>{{ dish.name }}</h5>
+            <p>{{ dish.description }}</p>
+            <p><strong>Precio:</strong> ${{ dish.price }}</p>
+            <a href="#" class="btn btn-success btn-sm">Agregar al carrito</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No hay platos disponibles aún.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

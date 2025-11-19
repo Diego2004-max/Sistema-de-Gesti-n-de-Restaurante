@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Pedido {{ order.id }}{% endblock %}
+{% block content %}
+<h5>Pedido #{{ order.id }} - Estado: {{ order.get_status_display }}</h5>
+<ul class="list-group mb-3">
+{% for it in order.items.all %}
+<li class="list-group-item d-flex justify-content-between">
+  <span>{{ it.dish.name }} × {{ it.quantity }}</span>
+  <span>${{ it.subtotal }}</span>
+</li>
+{% endfor %}
+</ul>
+<p class="fw-bold">Total pagado: ${{ order.total }}</p>
+{% endblock %}

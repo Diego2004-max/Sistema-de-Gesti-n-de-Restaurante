@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Historial{% endblock %}
+{% block content %}
+<h5>Historial de pedidos</h5>
+<ul class="list-group">
+{% for o in orders %}
+<li class="list-group-item d-flex justify-content-between">
+  <a href="{% url 'orders:detail' o.pk %}">#{{ o.id }} - {{ o.created_at|date:"Y-m-d H:i" }}</a>
+  <span>${{ o.total }}</span>
+</li>
+{% empty %}<li class="list-group-item">Sin pedidos</li>{% endfor %}
+</ul>
+{% endblock %}
