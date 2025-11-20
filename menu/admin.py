@@ -1,11 +1,13 @@
 from django.contrib import admin
-from .models import Dish, Ingredient, DishIngredient
+from .models import Dish, Ingredient
+
+@admin.register(Ingredient)
+class IngredientAdmin(admin.ModelAdmin):
+    list_display = ("name", "quantity", "unit")
+    search_fields = ("name",)
 
 @admin.register(Dish)
 class DishAdmin(admin.ModelAdmin):
-    list_display = ("name","price","is_active")
-    search_fields = ("name",)
-    list_filter = ("is_active",)
-
-admin.site.register(Ingredient)
-admin.site.register(DishIngredient)
+    list_display = ("name", "price")
+    search_fields = ("name", "description")
+    filter_horizontal = ("ingredients",)
